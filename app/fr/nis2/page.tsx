@@ -73,6 +73,13 @@ export default function Nis2Page() {
               <Button href="/fr/contact" variant="primary">Discuter de votre trajet NIS2</Button>
               <Button href="/fr/verification-nis2" variant="secondary">Faire la vérification NIS2 rapide</Button>
             </div>
+            <p className="mt-4 text-sm text-ink/70">
+              Vous cherchez un prix fixe avant l&apos;échéance CyFun du 18 avril 2027 ?{" "}
+              <Link href="/fr/nis2-ready" className="text-terracotta hover:underline">
+                Découvrez le pack NIS2 Ready
+              </Link>
+              .
+            </p>
           </div>
           <IllustrationNis2 className="hidden h-28 w-28 shrink-0 md:block" />
         </div>

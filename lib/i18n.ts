@@ -23,7 +23,8 @@ export type PageKey =
   | "tabletopExercises"
   | "cases"
   | "kaderCheck"
-  | "insights";
+  | "insights"
+  | "nis2Ready";
 
 /** Per-locale URL slugs for every non-home page, so EN/FR get idiomatic URLs
  * instead of carrying the Dutch slug (e.g. /fr/approche, not /fr/aanpak). */
@@ -49,6 +50,7 @@ const SLUGS: Record<Locale, Record<PageKey, string>> = {
     cases: "cases",
     kaderCheck: "kader-check",
     insights: "insights",
+    nis2Ready: "nis2-ready",
   },
   en: {
     services: "services",
@@ -71,6 +73,7 @@ const SLUGS: Record<Locale, Record<PageKey, string>> = {
     cases: "case-studies",
     kaderCheck: "framework-check",
     insights: "insights",
+    nis2Ready: "nis2-ready",
   },
   fr: {
     services: "services",
@@ -93,6 +96,7 @@ const SLUGS: Record<Locale, Record<PageKey, string>> = {
     cases: "etudes-de-cas",
     kaderCheck: "verification-cadres",
     insights: "perspectives",
+    nis2Ready: "nis2-ready",
   },
 };
 
