@@ -12,6 +12,7 @@ import { footer as frFooter } from "@/lib/content/fr";
  * added to the shared FooterDict, since nothing else consumes them. */
 const EXTRA_LINKS: Record<Locale, { key: PageKey; label: string }[]> = {
   nl: [
+    { key: "nis2Ready", label: "NIS2 Ready-pakket" },
     { key: "cases", label: "Praktijkvoorbeelden" },
     { key: "dpoService", label: "DPO-as-a-Service" },
     { key: "gapAnalysis", label: "GAP-analyse" },
@@ -21,6 +22,7 @@ const EXTRA_LINKS: Record<Locale, { key: PageKey; label: string }[]> = {
     { key: "insights", label: "Inzichten" },
   ],
   en: [
+    { key: "nis2Ready", label: "NIS2 Ready package" },
     { key: "cases", label: "Case studies" },
     { key: "dpoService", label: "DPO-as-a-Service" },
     { key: "gapAnalysis", label: "Gap analysis" },
@@ -30,6 +32,7 @@ const EXTRA_LINKS: Record<Locale, { key: PageKey; label: string }[]> = {
     { key: "insights", label: "Insights" },
   ],
   fr: [
+    { key: "nis2Ready", label: "Pack NIS2 Ready" },
     { key: "cases", label: "Études de cas" },
     { key: "dpoService", label: "DPO externalisé" },
     { key: "gapAnalysis", label: "Analyse GAP" },

@@ -39,6 +39,14 @@ export type CookieBannerDict = {
 
 export type ContactFormDict = {
   subjects: string[];
+  /** Pre-fill data for a package CTA linking in as e.g. /contact?pakket=scan
+   * — the "subject" must match one of the `subjects` entries verbatim so it
+   * can be pre-selected in the dropdown. */
+  packages?: {
+    scan: { subject: string; message: string };
+    ready: { subject: string; message: string };
+    readyPlus: { subject: string; message: string };
+  };
   /** Shown once near the top of the form to explain what the `*` on required fields means. */
   requiredHint: string;
   labels: {

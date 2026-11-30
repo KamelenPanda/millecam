@@ -24,7 +24,7 @@ const NL_DICT: NavDict = {
   frameworksHeading: "Kaders",
   frameworks: ["NIS2", "ISO 27001", "CyFun", "GDPR"],
   servicesHeading: "Diensten",
-  services: ["GAP-analyse", "Implementatietraject", "DPO-as-a-Service", "Tabletop exercises", "Fractional GRC"],
+  services: ["NIS2 Ready-pakket", "GAP-analyse", "Implementatietraject", "DPO-as-a-Service", "Tabletop exercises", "Fractional GRC"],
   cta: "Plan gesprek",
   homeAriaLabel: "Millecam homepage",
   menuOpen: "Menu openen",
@@ -36,8 +36,10 @@ const LOCALE_LABEL: Record<Locale, string> = { nl: "NL", en: "EN", fr: "FR" };
 
 /** Fixed order matching each NavDict's `frameworks` label array. */
 const FRAMEWORK_KEYS: PageKey[] = ["nis2", "iso27001", "cyfun", "gdpr"];
-/** Fixed order matching each NavDict's `services` label array. */
-const SERVICE_KEYS: PageKey[] = ["gapAnalysis", "approach", "dpoService", "tabletopExercises", "fractionalGrc"];
+/** Fixed order matching each NavDict's `services` label array: the NIS2
+ * Ready package, GAP analysis, implementation track, DPO-as-a-Service,
+ * tabletop exercises and fractional GRC. */
+const SERVICE_KEYS: PageKey[] = ["nis2Ready", "gapAnalysis", "approach", "dpoService", "tabletopExercises", "fractionalGrc"];
 
 /**
  * Locale is derived from the live pathname rather than passed down from the

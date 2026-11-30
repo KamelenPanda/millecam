@@ -20,7 +20,7 @@ export const nav: NavDict = {
   frameworksHeading: "Frameworks",
   frameworks: ["NIS2", "ISO 27001", "CyFun", "GDPR"],
   servicesHeading: "Services",
-  services: ["GAP analysis", "Implementation track", "DPO-as-a-Service", "Tabletop exercises", "Fractional GRC"],
+  services: ["NIS2 Ready package", "GAP analysis", "Implementation track", "DPO-as-a-Service", "Tabletop exercises", "Fractional GRC"],
   cta: "Book a call",
   homeAriaLabel: "Millecam homepage",
   menuOpen: "Open menu",
@@ -50,7 +50,30 @@ export const cookieBanner: CookieBannerDict = {
 };
 
 export const contactForm: ContactFormDict = {
-  subjects: ["GAP analysis", "DPO support", "ISO 27001 track", "Tabletop exercise", "Other question"],
+  subjects: [
+    "GAP analysis",
+    "DPO support",
+    "ISO 27001 track",
+    "Tabletop exercise",
+    "Other question",
+    "NIS2 Ready - Scan (€ 950)",
+    "NIS2 Ready - Ready (€ 4,500)",
+    "NIS2 Ready - Ready+ (€ 8,500)",
+  ],
+  packages: {
+    scan: {
+      subject: "NIS2 Ready - Scan (€ 950)",
+      message: "I'd like to order the NIS2 Ready - Scan (€ 950).",
+    },
+    ready: {
+      subject: "NIS2 Ready - Ready (€ 4,500)",
+      message: "I'd like to get started with the NIS2 Ready - Ready package (€ 4,500).",
+    },
+    readyPlus: {
+      subject: "NIS2 Ready - Ready+ (€ 8,500)",
+      message: "I'd like to discuss the NIS2 Ready - Ready+ package (€ 8,500).",
+    },
+  },
   requiredHint: "* = required field",
   labels: {
     name: "Name",
