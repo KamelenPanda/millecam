@@ -49,6 +49,7 @@ const PAKKETTEN = [
       "Un rapport d'écart d'une page avec vos principales lacunes",
     ],
     cta: "Commander le Scan",
+    pakket: "scan",
     accent: "border-terracotta",
     featured: false,
   },
@@ -63,6 +64,7 @@ const PAKKETTEN = [
       "Un plan d'action concret et priorisé",
     ],
     cta: "Démarrer avec Ready",
+    pakket: "ready",
     accent: "border-ink",
     featured: true,
   },
@@ -76,6 +78,7 @@ const PAKKETTEN = [
       "3 mois de support après livraison",
     ],
     cta: "Discuter de Ready+",
+    pakket: "ready-plus",
     accent: "border-terracotta-light/60",
     featured: false,
   },
@@ -99,7 +102,7 @@ export default function Nis2ReadyPage() {
               facturation à l'heure.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button href="/fr/contact" variant="primary">Commander le Scan</Button>
+              <Button href="/fr/contact?pakket=scan" variant="primary">Commander le Scan</Button>
               <Button href="/fr/verification-nis2" variant="secondary">Pas sûr que cela vous concerne ?</Button>
             </div>
           </div>
@@ -154,7 +157,7 @@ export default function Nis2ReadyPage() {
                   </li>
                 ))}
               </ul>
-              <Button href="/fr/contact" variant={p.featured ? "primary" : "secondary"} className="mt-6 w-full justify-center">
+              <Button href={`/fr/contact?pakket=${p.pakket}`} variant={p.featured ? "primary" : "secondary"} className="mt-6 w-full justify-center">
                 {p.cta}
               </Button>
             </div>
@@ -198,7 +201,7 @@ export default function Nis2ReadyPage() {
           <p className="mt-3 text-sm text-ink/70">
             Un entretien de trente minutes, sans engagement, suffit pour déterminer quel forfait convient.
           </p>
-          <Button href="/fr/contact" variant="primary" className="mx-auto mt-6 w-fit">
+          <Button href="/fr/contact?pakket=scan" variant="primary" className="mx-auto mt-6 w-fit">
             Commander le Scan
           </Button>
         </Reveal>

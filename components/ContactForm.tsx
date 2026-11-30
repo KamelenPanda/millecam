@@ -1,11 +1,35 @@
 "use client";
 
 import Link from "next/link";
-import { useState, FormEvent } from "react";
+import { Suspense, useState, FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
 import type { ContactFormDict } from "@/lib/content/types";
 
 const NL_DICT: ContactFormDict = {
-  subjects: ["GAP-analyse", "DPO-ondersteuning", "ISO 27001-traject", "Tabletop exercise", "Andere vraag"],
+  subjects: [
+    "GAP-analyse",
+    "DPO-ondersteuning",
+    "ISO 27001-traject",
+    "Tabletop exercise",
+    "Andere vraag",
+    "NIS2 Ready - Scan (€ 950)",
+    "NIS2 Ready - Ready (€ 4.500)",
+    "NIS2 Ready - Ready+ (€ 8.500)",
+  ],
+  packages: {
+    scan: {
+      subject: "NIS2 Ready - Scan (€ 950)",
+      message: "Ik wil graag de NIS2 Ready - Scan (€ 950) bestellen.",
+    },
+    ready: {
+      subject: "NIS2 Ready - Ready (€ 4.500)",
+      message: "Ik wil graag starten met het NIS2 Ready - Ready-pakket (€ 4.500).",
+    },
+    readyPlus: {
+      subject: "NIS2 Ready - Ready+ (€ 8.500)",
+      message: "Ik wil graag het NIS2 Ready - Ready+-pakket (€ 8.500) bespreken.",
+    },
+  },
   requiredHint: "* = verplicht veld",
   labels: {
     name: "Naam",
@@ -48,7 +72,27 @@ const fieldClass =
   "w-full appearance-none rounded-none border-x-0 border-t-0 border-b border-line bg-transparent px-0 py-2 text-sm text-ink " +
   "transition-all focus:border-b-2 focus:border-terracotta focus:!outline-none focus:ring-0";
 
-export default function ContactForm({ dict = NL_DICT }: { dict?: ContactFormDict }) {
+// Maps the ?pakket= query value used by the /nis2-ready CTA buttons to a
+// key in ContactFormDict["packages"].
+const PAKKET_KEYS: Record<string, keyof NonNullable<ContactFormDict["packages"]>> = {
+  scan: "scan",
+  ready: "ready",
+  "ready-plus": "readyPlus",
+};
+
+export default function ContactForm(props: { dict?: ContactFormDict }) {
+  return (
+    <Suspense fallback={null}>
+      <ContactFormInner {...props} />
+    </Suspense>
+  );
+}
+
+function ContactFormInner({ dict = NL_DICT }: { dict?: ContactFormDict }) {
+  const searchParams = useSearchParams();
+  const pakketKey = PAKKET_KEYS[searchParams.get("pakket") ?? ""];
+  const prefill = pakketKey ? dict.packages?.[pakketKey] : undefined;
+
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
 
@@ -134,7 +178,12 @@ export default function ContactForm({ dict = NL_DICT }: { dict?: ContactFormDict
           {dict.labels.subject}
         </label>
         <div className="relative">
-          <select id="onderwerp" name="onderwerp" className={`${fieldClass} appearance-none pr-6`}>
+          <select
+            id="onderwerp"
+            name="onderwerp"
+            defaultValue={prefill?.subject}
+            className={`${fieldClass} appearance-none pr-6`}
+          >
             {dict.subjects.map((o) => (
               <option key={o} value={o}>
                 {o}
@@ -160,6 +209,7 @@ export default function ContactForm({ dict = NL_DICT }: { dict?: ContactFormDict
           id="bericht"
           name="bericht"
           rows={5}
+          defaultValue={prefill?.message}
           onChange={() => clearError("bericht")}
           aria-required="true"
           aria-invalid={!!errors.bericht}

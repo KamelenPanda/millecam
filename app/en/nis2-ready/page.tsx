@@ -49,6 +49,7 @@ const PAKKETTEN = [
       "A 1-page gap report with your biggest shortfalls",
     ],
     cta: "Order the Scan",
+    pakket: "scan",
     accent: "border-terracotta",
     featured: false,
   },
@@ -63,6 +64,7 @@ const PAKKETTEN = [
       "A concrete, prioritised action plan",
     ],
     cta: "Start with Ready",
+    pakket: "ready",
     accent: "border-ink",
     featured: true,
   },
@@ -76,6 +78,7 @@ const PAKKETTEN = [
       "3 months of support after delivery",
     ],
     cta: "Discuss Ready+",
+    pakket: "ready-plus",
     accent: "border-terracotta-light/60",
     featured: false,
   },
@@ -98,7 +101,7 @@ export default function Nis2ReadyPage() {
               Provider and approved by the CCB. Three packages, fixed price, no billable hours.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button href="/en/contact" variant="primary">Order the Scan</Button>
+              <Button href="/en/contact?pakket=scan" variant="primary">Order the Scan</Button>
               <Button href="/en/nis2-check" variant="secondary">Not sure this applies to you?</Button>
             </div>
           </div>
@@ -153,7 +156,7 @@ export default function Nis2ReadyPage() {
                   </li>
                 ))}
               </ul>
-              <Button href="/en/contact" variant={p.featured ? "primary" : "secondary"} className="mt-6 w-full justify-center">
+              <Button href={`/en/contact?pakket=${p.pakket}`} variant={p.featured ? "primary" : "secondary"} className="mt-6 w-full justify-center">
                 {p.cta}
               </Button>
             </div>
@@ -195,7 +198,7 @@ export default function Nis2ReadyPage() {
           <p className="mt-3 text-sm text-ink/70">
             A no-obligation thirty-minute call is enough to determine which package fits.
           </p>
-          <Button href="/en/contact" variant="primary" className="mx-auto mt-6 w-fit">
+          <Button href="/en/contact?pakket=scan" variant="primary" className="mx-auto mt-6 w-fit">
             Order the Scan
           </Button>
         </Reveal>
