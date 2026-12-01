@@ -1,5 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // The /api/templates/download route reads from template-downloads/ at
+  // runtime via fs, which Next.js's build-time dependency trace can't see —
+  // without this, the files wouldn't be included in the deployed function.
+  outputFileTracingIncludes: {
+    "/api/templates/download": ["./template-downloads/**/*"],
+  },
   async headers() {
     return [
       {
