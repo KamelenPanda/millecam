@@ -1,9 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import Script from "next/script";
 import { Suspense, useState, FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import type { ContactFormDict } from "@/lib/content/types";
+
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 const NL_DICT: ContactFormDict = {
   subjects: [
@@ -266,6 +269,13 @@ function ContactFormInner({ dict = NL_DICT }: { dict?: ContactFormDict }) {
           </p>
         )}
       </div>
+
+      {TURNSTILE_SITE_KEY && (
+        <>
+          <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" async defer />
+          <div className="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} />
+        </>
+      )}
 
       {status === "error" && (
         <p className="text-sm text-status-kritiek">{dict.error}</p>
