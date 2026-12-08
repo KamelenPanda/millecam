@@ -67,8 +67,7 @@ nieuwe waarde voor de `variant`-prop, niet als losse tekstcomponent.
 
 ## Privacybeleid, cookiebeleid & cookiemelding
 
-- `/privacybeleid` — volledige AVG-tekst: verwerkingsverantwoordelijke (Robin Millecam,
-  Weverijstraat 22, 9300 Aalst), verwerkte gegevens, rechtsgrond, verwerkers
+- `/privacybeleid` — volledige AVG-tekst: verwerkingsverantwoordelijke, verwerkte gegevens, rechtsgrond, verwerkers
   (Resend, Vercel), bewaartermijn, alle AVG-rechten, klachtprocedure bij de GBA.
 - `/cookiebeleid` — legt uit dat de site geen trackingcookies gebruikt; Vercel
   Analytics is cookieless en verwerkt geen persoonsgegevens, dus geen
@@ -298,9 +297,7 @@ prominente hero, in plaats van dat alles even hard roept.
 
 ## Body & professionaliteit toegevoegd
 
-- **BTW-nummer** (BE 1026.876.048) in footer, privacybeleid en algemene voorwaarden —
-  wettelijk verplicht zichtbaar op een Belgische bedrijfswebsite. Klikbaar naar de
-  geverifieerde KBO-pagina van de onderneming zelf.
+- **Bedrijfsgegevens** worden beheerd in `lib/company.ts`. Het btw-nummer staat in footer, privacybeleid en algemene voorwaarden. De footer linkt naar de officiële KBO-pagina.
 - **Structured data (JSON-LD)** in `app/layout.tsx` — `ProfessionalService`-schema
   met naam, adres, vatID, oprichter. Enkel bevestigde velden; telefoon/LinkedIn
   bewust weggelaten tot ze echt ingevuld zijn (een placeholder in structured data
@@ -408,7 +405,7 @@ ronde vorm.
 Twee badges, beide échte, verifieerbare feiten — geen verzonnen cijfers:
 - **"Erkend Data Protection Officer"** — linkt naar `/over`, waar de DPI-
   certificering wordt toegelicht.
-- **"KBO BE 1026.876.048"** — linkt naar de officiële KBO-pagina, zoals de
+- **KBO-vermelding** — linkt naar de officiële KBO-pagina, zoals de
   footer dat al deed.
 
 Ingevoegd tussen `FrameworkList` en de CTA-knop in de hero, met dezelfde

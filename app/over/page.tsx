@@ -1,3 +1,4 @@
+import { company } from "@/lib/company";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Section from "@/components/Section";
@@ -104,14 +105,14 @@ export default function OverPage() {
         <div className="mt-4 border-l-2 border-terracotta bg-[#FBF9F4] py-5 pl-5 pr-4 shadow-[0_14px_34px_rgba(33,29,24,0.09)]">
           <p className="font-serif text-lg font-semibold text-ink">Onderneming</p>
           <p className="mt-1 text-sm text-ink/70">
-            Millecam: Robin Millecam, Weverijstraat 22, 9300 Aalst.{" "}
+            {company.legalName} · {company.street}, {company.postalCode} {company.city}, {company.country.nl}.{" "}
             <a
-              href="https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=1026876048"
+              href={company.registryUrl}
               target="_blank"
               rel="noreferrer"
               className="text-terracotta hover:underline"
             >
-              KBO BE 1026.876.048
+              KBO {company.vatDisplay}
             </a>
             .
           </p>

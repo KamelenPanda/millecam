@@ -1,3 +1,4 @@
+import { company } from "@/lib/company";
 import type { Metadata } from "next";
 import Section from "@/components/Section";
 
@@ -35,8 +36,8 @@ export default function AlgemeneVoorwaardenPage() {
         <p className="mt-4 text-sm text-muted">Laatst bijgewerkt: 02/09/2026</p>
 
         <P>
-          Deze voorwaarden zijn van toepassing op elke offerte en overeenkomst tussen Millecam
-          (Robin Millecam, eenmanszaak, Weverijstraat 22, 9300 Aalst, BTW BE 1026.876.048, hierna
+          Deze voorwaarden zijn van toepassing op elke offerte en overeenkomst tussen {company.legalName} ({company.street}, {company.postalCode} {company.city}, {company.country.nl},
+          BTW {company.vatDisplay}, hierna
           &quot;Millecam&quot;) en een opdrachtgever, tenzij schriftelijk anders overeengekomen.
         </P>
 
@@ -138,7 +139,7 @@ export default function AlgemeneVoorwaardenPage() {
 
         <P>
           Vragen over deze voorwaarden? Mail naar{" "}
-          <a className="text-terracotta hover:underline" href="mailto:info@millecam.be">info@millecam.be</a>.
+          <a className="text-terracotta hover:underline" href={`mailto:${company.contactEmail}`}>{company.contactEmail}</a>.
         </P>
       </div>
     </Section>

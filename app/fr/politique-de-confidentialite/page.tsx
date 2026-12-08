@@ -1,3 +1,4 @@
+import { company } from "@/lib/company";
 import type { Metadata } from "next";
 import Section from "@/components/Section";
 import PillarGlyph from "@/components/PillarGlyph";
@@ -87,28 +88,27 @@ export default function PrivacybeleidPage() {
 
         <H2>1. Qui est responsable de vos données à caractère personnel ?</H2>
         <P>
-          <strong className="font-medium text-ink">Millecam</strong> est une entreprise
-          individuelle de Robin Millecam et agit en tant que{" "}
+          <strong className="font-medium text-ink">{company.legalName}</strong> agit en tant que{" "}
           <strong className="font-medium text-ink">responsable du traitement</strong> pour les
           données à caractère personnel décrites dans la présente politique de confidentialité.
         </P>
         <P>
-          <strong className="font-medium text-ink">Millecam – Robin Millecam</strong>
+          <strong className="font-medium text-ink">{company.legalName}</strong>
           <br />
-          Weverijstraat 22
+          {company.street}
           <br />
-          9300 Alost
+          {company.postalCode} {company.city}
           <br />
-          Belgique
+          {company.country.fr}
         </P>
         <P>
           Numéro d&apos;entreprise / TVA :{" "}
-          <strong className="font-medium text-ink">BE 1026.876.048</strong>
+          <strong className="font-medium text-ink">{company.vatDisplay}</strong>
         </P>
         <P>
           E-mail pour les questions relatives à la vie privée :{" "}
-          <a className={A} href="mailto:privacy@millecam.be">
-            privacy@millecam.be
+          <a className={A} href={`mailto:${company.privacyEmail}`}>
+            {company.privacyEmail}
           </a>
         </P>
         <P>
@@ -450,8 +450,8 @@ export default function PrivacybeleidPage() {
         <H2>13. Comment exercer vos droits ?</H2>
         <P>Envoyez votre demande à :</P>
         <P>
-          <a className={A} href="mailto:privacy@millecam.be">
-            privacy@millecam.be
+          <a className={A} href={`mailto:${company.privacyEmail}`}>
+            {company.privacyEmail}
           </a>
         </P>
         <P>
@@ -470,8 +470,8 @@ export default function PrivacybeleidPage() {
           Vous avez des questions ou des préoccupations concernant la manière dont nous traitons
           vos données à caractère personnel ? Contactez-nous de préférence d&apos;abord à
           l&apos;adresse{" "}
-          <a className={A} href="mailto:privacy@millecam.be">
-            privacy@millecam.be
+          <a className={A} href={`mailto:${company.privacyEmail}`}>
+            {company.privacyEmail}
           </a>
           , afin que nous puissions examiner votre demande.
         </P>

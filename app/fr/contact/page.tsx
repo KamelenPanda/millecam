@@ -1,3 +1,4 @@
+import { company } from "@/lib/company";
 import type { Metadata } from "next";
 import Section from "@/components/Section";
 import ContactForm from "@/components/ContactForm";
@@ -33,15 +34,15 @@ export default function ContactPage() {
         <div className="space-y-6 text-sm text-ink/70">
           <div>
             <p className="font-semibold text-ink">E-mail</p>
-            <p>info@millecam.be</p>
+            <a href={`mailto:${company.contactEmail}`} className="hover:text-terracotta hover:underline">{company.contactEmail}</a>
           </div>
           <div>
             <p className="font-semibold text-ink">Adresse</p>
-            <p>Weverijstraat 22, 9300 Alost, Belgique</p>
+            <p>{company.street}, {company.postalCode} {company.city}, {company.country.fr}</p>
           </div>
           <div>
             <p className="font-semibold text-ink">Téléphone</p>
-            <a href="tel:+32472338990" className="hover:text-terracotta hover:underline">+32 472 33 89 90</a>
+            <a href={`tel:${company.phone}`} className="hover:text-terracotta hover:underline">{company.phoneDisplay.fr}</a>
           </div>
           <div>
             <p className="font-semibold text-ink">LinkedIn</p>

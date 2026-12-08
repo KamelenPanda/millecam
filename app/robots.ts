@@ -1,3 +1,4 @@
+import { company } from "@/lib/company";
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
@@ -6,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://millecam.be/sitemap.xml",
+    sitemap: `${company.website}/sitemap.xml`,
   };
 }

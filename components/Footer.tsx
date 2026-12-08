@@ -1,5 +1,6 @@
 "use client";
 
+import { company } from "@/lib/company";
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import FrameworkList from "./FrameworkList";
@@ -49,7 +50,6 @@ const NL_DICT: FooterDict = {
   faqLink: "Veelgestelde vragen",
   nis2CheckLink: "NIS2-check",
   contactHeading: "Contact",
-  rights: "Millecam",
   linkedinPerson: "LinkedIn: Robin Millecam",
   linkedinCompany: "LinkedIn: Millecam",
   privacy: "Privacybeleid",
@@ -75,9 +75,8 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-3">
           <div>
             <Logo variant="paper" className="h-7 w-auto" />
-            <p className="mt-4 text-sm text-paper/60">info@millecam.be · millecam.be</p>
-            <p className="mt-1 text-sm text-paper/60">
-              <a href="tel:+32472338990" className="hover:text-paper">0472 33 89 90</a>
+            <p className="mt-4 text-sm text-paper/60">
+              <a href={`tel:${company.phone}`} className="hover:text-paper">{company.phoneDisplay[locale]}</a>
             </p>
           </div>
           <div>
@@ -110,7 +109,7 @@ export default function Footer() {
           </div>
           <div>
             <p className="text-sm font-semibold">{dict.contactHeading}</p>
-            <p className="mt-3 text-sm text-paper/60">© {new Date().getFullYear()} {dict.rights}</p>
+            <p className="mt-3 text-sm text-paper/60">© {new Date().getFullYear()} {company.legalName}</p>
             <div className="mt-3 flex flex-col gap-1 text-sm text-paper/60">
               <a href="https://www.linkedin.com/in/robin-millecam-909156b2/" target="_blank" rel="noreferrer" className="hover:text-paper hover:underline">{dict.linkedinPerson}</a>
               <a href="https://www.linkedin.com/company/108526083" target="_blank" rel="noreferrer" className="hover:text-paper hover:underline">{dict.linkedinCompany}</a>
@@ -123,15 +122,24 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-10 border-t border-paper/10 pt-6 text-xs text-paper/40">
-          Millecam · Robin Millecam · Weverijstraat 22, 9300 Aalst · {dict.vatLabel}{" "}
-          <a
-            href="https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=1026876048"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-paper/70 hover:underline"
-          >
-            BE 1026.876.048
-          </a>
+          <p>{company.legalName} · {company.street}, {company.postalCode} {company.city}</p>
+          <p className="mt-1">
+            {dict.vatLabel}{" "}
+            <a
+              href={company.registryUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-paper/70 hover:underline"
+            >
+              {company.vatDisplay}
+            </a>{" · "}
+            {company.registry}
+          </p>
+          <p className="mt-1">
+            <a href={`mailto:${company.footerEmail}`} className="hover:text-paper/70 hover:underline">{company.footerEmail}</a>
+            {" · "}
+            <a href={company.website} className="hover:text-paper/70 hover:underline">{company.domain}</a>
+          </p>
         </div>
       </div>
     </footer>

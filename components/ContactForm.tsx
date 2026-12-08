@@ -1,5 +1,6 @@
 "use client";
 
+import { company } from "@/lib/company";
 import Link from "next/link";
 import { Suspense, useState, FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
@@ -54,7 +55,7 @@ const NL_DICT: ContactFormDict = {
   sending: "Versturen...",
   sentTitle: "Bericht verstuurd.",
   sentSub: "Je krijgt binnen de 24 uur een reactie.",
-  error: "Er ging iets mis. Probeer opnieuw, of mail rechtstreeks naar info@millecam.be.",
+  error: `Er ging iets mis. Probeer opnieuw, of mail rechtstreeks naar ${company.contactEmail}.`,
 };
 
 // Zelfde eenvoudige check als aan de serverkant (app/api/contact/route.ts) —

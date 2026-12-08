@@ -1,3 +1,4 @@
+import { company } from "@/lib/company";
 import type {
   NavDict,
   FooterDict,
@@ -33,7 +34,6 @@ export const footer: FooterDict = {
   faqLink: "Questions fréquentes",
   nis2CheckLink: "Vérification NIS2",
   contactHeading: "Contact",
-  rights: "Millecam",
   linkedinPerson: "LinkedIn : Robin Millecam",
   linkedinCompany: "LinkedIn : Millecam",
   privacy: "Politique de confidentialité",
@@ -98,7 +98,7 @@ export const contactForm: ContactFormDict = {
   sending: "Envoi en cours...",
   sentTitle: "Message envoyé.",
   sentSub: "Vous recevrez une réponse sous 24 heures.",
-  error: "Une erreur s'est produite. Réessayez, ou écrivez-nous directement à info@millecam.be.",
+  error: `Une erreur s'est produite. Réessayez, ou écrivez-nous directement à ${company.contactEmail}.`,
 };
 
 export const nis2Checker: Nis2CheckerDict = {
