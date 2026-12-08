@@ -1,3 +1,4 @@
+import { company } from "@/lib/company";
 import { Fragment } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -138,12 +139,12 @@ export default function HomePage() {
                 Délégué à la protection des données certifié
               </Link>
               <a
-                href="https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=1026876048"
+                href={company.registryUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center border border-white/70 bg-white/40 px-4 py-2 text-xs font-medium text-ink shadow-[0_4px_14px_rgba(33,29,24,0.06)] backdrop-blur-md transition-colors hover:bg-white/60"
               >
-                Numéro d&apos;entreprise (BCE) BE 1026.876.048
+                Numéro d&apos;entreprise (BCE) {company.vatDisplay}
               </a>
             </div>
             <div className="animate-hero-in" style={{ animationDelay: "0.4s" }}>

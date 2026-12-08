@@ -1,3 +1,4 @@
+import { company } from "@/lib/company";
 import type { Metadata } from "next";
 import Section from "@/components/Section";
 
@@ -35,8 +36,8 @@ export default function TermsPage() {
         <p className="mt-4 text-sm text-muted">Last updated: 2 September 2026</p>
 
         <P>
-          These terms apply to every quotation and agreement between Millecam (Robin Millecam, sole
-          proprietorship, Weverijstraat 22, 9300 Aalst, Belgium, VAT BE 1026.876.048, hereinafter
+          These terms apply to every quotation and agreement between {company.legalName} ({company.street}, {company.postalCode} {company.city}, {company.country.en},
+          VAT {company.vatDisplay}, hereinafter
           &quot;Millecam&quot;) and a client, unless agreed otherwise in writing.
         </P>
 
@@ -132,7 +133,7 @@ export default function TermsPage() {
 
         <P>
           Questions about these terms? Email{" "}
-          <a className="text-terracotta hover:underline" href="mailto:info@millecam.be">info@millecam.be</a>.
+          <a className="text-terracotta hover:underline" href={`mailto:${company.contactEmail}`}>{company.contactEmail}</a>.
         </P>
       </div>
     </Section>

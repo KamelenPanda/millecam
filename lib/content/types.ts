@@ -21,7 +21,6 @@ export type FooterDict = {
   faqLink: string;
   nis2CheckLink: string;
   contactHeading: string;
-  rights: string;
   linkedinPerson: string;
   linkedinCompany: string;
   privacy: string;

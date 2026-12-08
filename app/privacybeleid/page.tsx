@@ -1,3 +1,4 @@
+import { company } from "@/lib/company";
 import type { Metadata } from "next";
 import Section from "@/components/Section";
 import PillarGlyph from "@/components/PillarGlyph";
@@ -85,26 +86,25 @@ export default function PrivacybeleidPage() {
 
         <H2>1. Wie is verantwoordelijk voor jouw persoonsgegevens?</H2>
         <P>
-          <strong className="font-medium text-ink">Millecam</strong> is een eenmanszaak van
-          Robin Millecam en treedt op als verwerkingsverantwoordelijke voor de persoonsgegevens
+          <strong className="font-medium text-ink">{company.legalName}</strong> treedt op als verwerkingsverantwoordelijke voor de persoonsgegevens
           die in dit privacybeleid worden beschreven.
         </P>
         <P>
-          <strong className="font-medium text-ink">Millecam – Robin Millecam</strong>
+          <strong className="font-medium text-ink">{company.legalName}</strong>
           <br />
-          Weverijstraat 22
+          {company.street}
           <br />
-          9300 Aalst
+          {company.postalCode} {company.city}
           <br />
-          België
+          {company.country.nl}
         </P>
         <P>
-          Ondernemingsnummer / BTW: <strong className="font-medium text-ink">BE 1026.876.048</strong>
+          Ondernemingsnummer / BTW: <strong className="font-medium text-ink">{company.vatDisplay}</strong>
         </P>
         <P>
           E-mail voor privacyvragen:{" "}
-          <a className={A} href="mailto:privacy@millecam.be">
-            privacy@millecam.be
+          <a className={A} href={`mailto:${company.privacyEmail}`}>
+            {company.privacyEmail}
           </a>
         </P>
         <P>
@@ -433,8 +433,8 @@ export default function PrivacybeleidPage() {
         <H2>13. Hoe kan je jouw rechten uitoefenen?</H2>
         <P>Stuur je verzoek naar:</P>
         <P>
-          <a className={A} href="mailto:privacy@millecam.be">
-            privacy@millecam.be
+          <a className={A} href={`mailto:${company.privacyEmail}`}>
+            {company.privacyEmail}
           </a>
         </P>
         <P>
@@ -452,8 +452,8 @@ export default function PrivacybeleidPage() {
         <P>
           Heb je vragen of bezorgdheden over hoe we jouw persoonsgegevens verwerken? Neem dan bij
           voorkeur eerst contact op via{" "}
-          <a className={A} href="mailto:privacy@millecam.be">
-            privacy@millecam.be
+          <a className={A} href={`mailto:${company.privacyEmail}`}>
+            {company.privacyEmail}
           </a>
           , zodat we je vraag kunnen onderzoeken.
         </P>

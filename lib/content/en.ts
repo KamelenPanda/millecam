@@ -1,3 +1,4 @@
+import { company } from "@/lib/company";
 import type {
   NavDict,
   FooterDict,
@@ -33,7 +34,6 @@ export const footer: FooterDict = {
   faqLink: "Frequently asked questions",
   nis2CheckLink: "NIS2 check",
   contactHeading: "Contact",
-  rights: "Millecam",
   linkedinPerson: "LinkedIn: Robin Millecam",
   linkedinCompany: "LinkedIn: Millecam",
   privacy: "Privacy Policy",
@@ -98,7 +98,7 @@ export const contactForm: ContactFormDict = {
   sending: "Sending...",
   sentTitle: "Message sent.",
   sentSub: "You'll hear back within 24 hours.",
-  error: "Something went wrong. Please try again, or email us directly at info@millecam.be.",
+  error: `Something went wrong. Please try again, or email us directly at ${company.contactEmail}.`,
 };
 
 export const nis2Checker: Nis2CheckerDict = {

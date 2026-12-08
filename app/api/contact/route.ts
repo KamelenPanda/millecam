@@ -1,3 +1,4 @@
+import { company } from "@/lib/company";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
@@ -70,7 +71,7 @@ export async function POST(req: Request) {
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL || "info@millecam.be";
+  const to = process.env.CONTACT_TO_EMAIL || company.contactEmail;
 
   if (!apiKey) {
     // Geen API-key ingesteld (bv. lokale dev zonder .env) — log en geef een duidelijke fout terug

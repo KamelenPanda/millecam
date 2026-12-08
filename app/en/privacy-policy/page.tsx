@@ -1,3 +1,4 @@
+import { company } from "@/lib/company";
 import type { Metadata } from "next";
 import Section from "@/components/Section";
 import PillarGlyph from "@/components/PillarGlyph";
@@ -86,26 +87,25 @@ export default function PrivacyPolicyPage() {
 
         <H2>1. Who is responsible for your personal data?</H2>
         <P>
-          <strong className="font-medium text-ink">Millecam</strong> is a sole proprietorship of
-          Robin Millecam and acts as <strong className="font-medium text-ink">data controller</strong>{" "}
+          <strong className="font-medium text-ink">{company.legalName}</strong> acts as <strong className="font-medium text-ink">data controller</strong>{" "}
           for the personal data described in this privacy policy.
         </P>
         <P>
-          <strong className="font-medium text-ink">Millecam – Robin Millecam</strong>
+          <strong className="font-medium text-ink">{company.legalName}</strong>
           <br />
-          Weverijstraat 22
+          {company.street}
           <br />
-          9300 Aalst
+          {company.postalCode} {company.city}
           <br />
-          Belgium
+          {company.country.en}
         </P>
         <P>
-          Company number / VAT: <strong className="font-medium text-ink">BE 1026.876.048</strong>
+          Company number / VAT: <strong className="font-medium text-ink">{company.vatDisplay}</strong>
         </P>
         <P>
           Email for privacy questions:{" "}
-          <a className={A} href="mailto:privacy@millecam.be">
-            privacy@millecam.be
+          <a className={A} href={`mailto:${company.privacyEmail}`}>
+            {company.privacyEmail}
           </a>
         </P>
         <P>
@@ -428,8 +428,8 @@ export default function PrivacyPolicyPage() {
         <H2>13. How to exercise your rights</H2>
         <P>Send your request to:</P>
         <P>
-          <a className={A} href="mailto:privacy@millecam.be">
-            privacy@millecam.be
+          <a className={A} href={`mailto:${company.privacyEmail}`}>
+            {company.privacyEmail}
           </a>
         </P>
         <P>
@@ -446,8 +446,8 @@ export default function PrivacyPolicyPage() {
         <P>
           Do you have questions or concerns about how we process your personal data? Please
           contact us first, preferably via{" "}
-          <a className={A} href="mailto:privacy@millecam.be">
-            privacy@millecam.be
+          <a className={A} href={`mailto:${company.privacyEmail}`}>
+            {company.privacyEmail}
           </a>
           , so that we can look into your query.
         </P>

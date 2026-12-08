@@ -1,3 +1,4 @@
+import { company } from "@/lib/company";
 import type { Metadata } from "next";
 import Section from "@/components/Section";
 
@@ -35,9 +36,8 @@ export default function TermsPage() {
         <p className="mt-4 text-sm text-muted">Dernière mise à jour : 2 septembre 2026</p>
 
         <P>
-          Les présentes conditions s&apos;appliquent à toute offre et tout contrat entre Millecam (Robin
-          Millecam, entreprise individuelle, Weverijstraat 22, 9300 Alost, Belgique, TVA BE
-          1026.876.048, ci-après « Millecam ») et un client, sauf accord écrit contraire.
+          Les présentes conditions s&apos;appliquent à toute offre et tout contrat entre {company.legalName} ({company.street}, {company.postalCode} {company.city}, {company.country.fr},
+          TVA {company.vatDisplay}, ci-après « Millecam ») et un client, sauf accord écrit contraire.
         </P>
 
         <H2 n="1">Champ d&apos;application</H2>
@@ -135,7 +135,7 @@ export default function TermsPage() {
 
         <P>
           Des questions sur ces conditions ? Écrivez à{" "}
-          <a className="text-terracotta hover:underline" href="mailto:info@millecam.be">info@millecam.be</a>.
+          <a className="text-terracotta hover:underline" href={`mailto:${company.contactEmail}`}>{company.contactEmail}</a>.
         </P>
       </div>
     </Section>

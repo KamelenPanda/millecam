@@ -1,3 +1,4 @@
+import { company } from "@/lib/company";
 import type { Metadata } from "next";
 import { Source_Serif_4, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
   title: "Millecam: Govern with confidence.",
   description:
     "Onafhankelijke GRC-expertise voor KMO's die compliance niet zelf kunnen opbouwen, maar wel moeten aantonen. NIS2 · ISO 27001 · CyFun · GDPR.",
-  metadataBase: new URL("https://millecam.be"),
+  metadataBase: new URL(company.website),
 };
 
 // Structured data (schema.org). Only confirmed, real values go in here —
@@ -36,18 +37,19 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: "Millecam",
+  legalName: company.legalName,
   description:
     "Onafhankelijk GRC-adviesbureau voor KMO's: NIS2, ISO 27001, CyFun en GDPR.",
-  url: "https://millecam.be",
-  email: "info@millecam.be",
-  telephone: "+32472338990",
-  vatID: "BE1026876048",
+  url: company.website,
+  email: company.contactEmail,
+  telephone: company.phone,
+  vatID: company.vatId,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Weverijstraat 22",
-    postalCode: "9300",
-    addressLocality: "Aalst",
-    addressCountry: "BE",
+    streetAddress: company.street,
+    postalCode: company.postalCode,
+    addressLocality: company.city,
+    addressCountry: company.countryCode,
   },
   founder: {
     "@type": "Person",

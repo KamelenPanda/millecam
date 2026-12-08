@@ -1,3 +1,4 @@
+import { company } from "@/lib/company";
 import type { Metadata } from "next";
 import Section from "@/components/Section";
 import PillarGlyph from "@/components/PillarGlyph";
@@ -165,8 +166,8 @@ export default function CookiebeleidPage() {
         </P>
         <P>Neem contact op via:</P>
         <P>
-          <a className={A} href="mailto:privacy@millecam.be">
-            privacy@millecam.be
+          <a className={A} href={`mailto:${company.privacyEmail}`}>
+            {company.privacyEmail}
           </a>
         </P>
         <P>
