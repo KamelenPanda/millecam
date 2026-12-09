@@ -36,6 +36,32 @@ function isRateLimited(ip: string): boolean {
   return entry.count > RATE_LIMIT_MAX;
 }
 
+async function verifyTurnstile(token: unknown, ip: string): Promise<boolean> {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  // Geen secret geconfigureerd (bv. lokale dev) — Turnstile is dan uitgeschakeld
+  // in plaats van elke inzending te blokkeren.
+  if (!secret) return true;
+  if (typeof token !== "string" || !token) return false;
+
+  const params = new URLSearchParams();
+  params.set("secret", secret);
+  params.set("response", token);
+  if (ip !== "unknown") params.set("remoteip", ip);
+
+  try {
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: params,
+    });
+    const data = await res.json();
+    return data.success === true;
+  } catch (err) {
+    console.error("Turnstile-verificatie mislukt:", err);
+    return false;
+  }
+}
+
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   if (isRateLimited(ip)) {
@@ -43,12 +69,26 @@ export async function POST(req: Request) {
   }
 
   const body = await req.json();
-  const { naam, bedrijf, email, telefoon, onderwerp, bericht, akkoordPrivacy, website } = body;
+  const {
+    naam,
+    bedrijf,
+    email,
+    telefoon,
+    onderwerp,
+    bericht,
+    akkoordPrivacy,
+    website,
+    "cf-turnstile-response": turnstileToken,
+  } = body;
 
   // Honeypot: real visitors never see or fill this field. Pretend success
   // so scripted bots don't learn to look for another tell.
   if (typeof website === "string" && website.trim() !== "") {
     return NextResponse.json({ ok: true });
+  }
+
+  if (!(await verifyTurnstile(turnstileToken, ip))) {
+    return NextResponse.json({ error: "Verificatie mislukt. Probeer opnieuw." }, { status: 400 });
   }
 
   if (!naam || !email || !bericht) {
@@ -83,7 +123,11 @@ export async function POST(req: Request) {
   const resend = new Resend(apiKey);
 
   try {
-    await resend.emails.send({
+    // resend.emails.send() does NOT throw on an API-level failure (invalid
+    // key, unverified domain, ...) — it resolves with { data, error }, so
+    // that error must be checked explicitly or a failed send silently
+    // reports success to the visitor.
+    const { error } = await resend.emails.send({
       from: "Millecam website <noreply@millecam.be>",
       to,
       reply_to: email.trim(),
@@ -98,6 +142,10 @@ export async function POST(req: Request) {
         bericht,
       ].join("\n"),
     });
+    if (error) {
+      console.error("Resend error:", error);
+      return NextResponse.json({ error: "Versturen mislukt." }, { status: 500 });
+    }
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("Resend error:", err);
